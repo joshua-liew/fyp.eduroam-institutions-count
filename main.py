@@ -1,7 +1,14 @@
 import requests
 import csv
+import time
+import os
+from dotenv import load_dotenv
 from bs4 import BeautifulSoup as bs
-from geopy.geocoders import Nominatim as nm
+#from geopy.geocoders import Nominatim as nm
+from geopy.geocoders import GoogleV3
+
+load_dotenv()
+API_KEY = os.getenv('GOOGLE_GEOCODING_API')
 
 url = "https://www.eduroam.jp/participants/siteinfo.html"
 
@@ -44,11 +51,24 @@ else:
 results = results[1:]
 print(f"Number of institutions: {len(results)}")
 
-geolocator = nm(user_agent="fyp")
-name = str(results[0]['name']['en'])
-print(name)
-location = geolocator.geocode(name)
-if location:
-    print(location)
-else:
-    print("Could not locate institution")
+#geolocator = nm(user_agent="fyp", timeout=10)
+geolocator = GoogleV3(api_key=API_KEY)
+name = "Harvard University"
+try:
+    location = geolocator.geocode(name)
+    if location:
+        print(location)
+    else:
+        print(f"Could not locate institute: {name}")
+except Exception as e:
+    print(f"Error geocoding {name}: {e}")
+#for institution in results:
+#    name = str(institution['name']['ja'])
+#    try:
+#        location = geolocator.geocode(name)
+#        if not location:
+#            print(f"Could not locate institute: {name}")
+#    except Exception as e:
+#        print(f"Error geocoding {name}: {e}")
+#
+#    time.sleep(1)
