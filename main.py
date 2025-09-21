@@ -1,6 +1,7 @@
 import requests
 import csv
 from bs4 import BeautifulSoup as bs
+from geopy.geocoders import Nominatim as nm
 
 url = "https://www.eduroam.jp/participants/siteinfo.html"
 
@@ -20,8 +21,15 @@ if response.status_code == 200:
         result = {}
 
         name = bs(str(dataset[0]), 'html.parser')
-        name.br.replace_with(" ")
-        result["name"] = name.get_text().replace("\n", "")
+        names = name.find_all('a')
+        name_dict = {}
+        for i in range(len(names)):
+            n = bs(str(names[i]), 'html.parser')
+            if i == 0:
+                name_dict["en"] = n.get_text().strip("\n")
+            else:
+                name_dict["ja"] = n.get_text().strip("\n")
+        result["name"] = name_dict
 
         location = bs(str(dataset[1]), 'html.parser')
         location.br.replace_with(" ")
@@ -34,5 +42,14 @@ else:
 
 
 results = results[1:]
-print(results)
 print(f"Number of institutions: {len(results)}")
+print(results)
+#
+#geolocator = nm(user_agent="fyp")
+#name = results[0]['name']
+#print(name)
+#location = geolocator.geocode("Hokkaido University 国立大学法人北海道大学")
+#if location:
+#    print(location)
+#else:
+#    print("Could not locate institution")
