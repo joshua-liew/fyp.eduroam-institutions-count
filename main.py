@@ -24,7 +24,6 @@ if response.status_code == 200:
     for row in rows:
         row = bs(str(row), 'html.parser')
         dataset = row.find_all('td', limit=2)
-        
         result = {}
 
         name = bs(str(dataset[0]), 'html.parser')
@@ -38,11 +37,15 @@ if response.status_code == 200:
                 name_dict["ja"] = n.get_text().strip("\n")
         result["name"] = name_dict
 
-        location = bs(str(dataset[1]), 'html.parser')
-        location.br.replace_with(" ")
-        result["location"] = location.get_text()
+        location = str(dataset[1])
+        location_dict = {}
+        location = location.split('<br/>')
+        location_dict["en"] = location[0].strip("<td>")
+        location_dict["ja"] = location[1].strip("</td>")
+        result["location"] = location_dict
 
         results.append(result)
+
 
 else:
     print(f"Status code: {response.status_code}\nFailed to retrieve the webpage.")
@@ -50,16 +53,17 @@ else:
 
 results = results[1:]
 print(f"Number of institutions: {len(results)}")
+print(results)
 
 #geolocator = nm(user_agent="fyp", timeout=10)
-geolocator = GoogleV3(api_key=API_KEY)
-for institution in results:
-    name = str(institution['name']['ja'])
-    try:
-        location = geolocator.geocode(name)
-        if not location:
-            print(f"Could not locate institute: {name}")
-    except Exception as e:
-        print(f"Error geocoding {name}: {e}")
-
-    time.sleep(1)
+#geolocator = GoogleV3(api_key=API_KEY)
+#for institution in results:
+#    name = str(institution['name']['ja'])
+#    try:
+#        location = geolocator.geocode(name)
+#        if not location:
+#            print(f"Could not locate institute: {name}")
+#    except Exception as e:
+#        print(f"Error geocoding {name}: {e}")
+#
+#    time.sleep(1)
