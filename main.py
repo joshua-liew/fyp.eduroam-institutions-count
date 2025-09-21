@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup as bs
 from geopy.geocoders import GoogleV3
 
 load_dotenv()
-API_KEY = os.getenv('GOOGLE_GEOCODING_API')
+#API_KEY = os.getenv('GOOGLE_GEOCODING_API')
 
 url = "https://www.eduroam.jp/participants/siteinfo.html"
 
@@ -63,6 +63,14 @@ def in_tohoku(inst):
     return False
 
 
+def in_shutoken(inst):
+    shutoken = ["Tokyo", "Saitama", "Chiba", "Kanagawa", "Ibaraki", "Tochigi", "Gunma"]
+    for pref in shutoken:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
 def in_tokyo(inst):
     pref = "Tokyo"
     return (pref in inst['location']['en'])
@@ -70,6 +78,9 @@ def in_tokyo(inst):
 
 institutions_in_tohoku = list(filter(in_tohoku, results))
 print(f"Number of institutions in Tohoku: {len(institutions_in_tohoku)}")
+
+institutions_in_shutoken = list(filter(in_shutoken, results))
+print(f"Number of institutions in Shutoken: {len(institutions_in_shutoken)}")
 
 institutions_in_tokyo = list(filter(in_tokyo, results))
 print(f"Number of institutions in Tokyo: {len(institutions_in_tokyo)}")
