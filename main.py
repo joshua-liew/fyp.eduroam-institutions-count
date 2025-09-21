@@ -55,6 +55,19 @@ results = results[1:]
 print(f"Number of institutions: {len(results)}")
 print(results)
 
+
+def in_tohoku(inst):
+    tohoku = ["Aomori", "Akita", "Iwate", "Yamagata", "Fukushima", "Miyagi"]
+    for pref in tohoku:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+institutions_in_tohoku = list(filter(in_tohoku, results))
+print(f"Number on institutions in tohoku: {len(institutions_in_tohoku)}")
+print(institutions_in_tohoku)
+
 #geolocator = nm(user_agent="fyp", timeout=10)
 #geolocator = GoogleV3(api_key=API_KEY)
 #for institution in results:
