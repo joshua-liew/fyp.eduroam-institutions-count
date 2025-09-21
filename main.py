@@ -53,7 +53,6 @@ else:
 
 results = results[1:]
 print(f"Number of institutions: {len(results)}")
-print(results)
 
 
 def in_tohoku(inst):
@@ -64,9 +63,17 @@ def in_tohoku(inst):
     return False
 
 
+def in_tokyo(inst):
+    pref = "Tokyo"
+    return (pref in inst['location']['en'])
+
+
 institutions_in_tohoku = list(filter(in_tohoku, results))
-print(f"Number on institutions in tohoku: {len(institutions_in_tohoku)}")
-print(institutions_in_tohoku)
+print(f"Number of institutions in Tohoku: {len(institutions_in_tohoku)}")
+
+institutions_in_tokyo = list(filter(in_tokyo, results))
+print(f"Number of institutions in Tokyo: {len(institutions_in_tokyo)}")
+#print(institutions_in_tohoku)
 
 #geolocator = nm(user_agent="fyp", timeout=10)
 #geolocator = GoogleV3(api_key=API_KEY)
