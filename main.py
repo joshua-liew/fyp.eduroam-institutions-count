@@ -33,5 +33,6 @@ else:
     print(f"Status code: {response.status_code}\nFailed to retrieve the webpage.")
 
 
+results = results[1:]
 print(results)
 print(f"Number of institutions: {len(results)}")
