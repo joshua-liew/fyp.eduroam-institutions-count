@@ -43,13 +43,12 @@ else:
 
 results = results[1:]
 print(f"Number of institutions: {len(results)}")
-print(results)
-#
-#geolocator = nm(user_agent="fyp")
-#name = results[0]['name']
-#print(name)
-#location = geolocator.geocode("Hokkaido University 国立大学法人北海道大学")
-#if location:
-#    print(location)
-#else:
-#    print("Could not locate institution")
+
+geolocator = nm(user_agent="fyp")
+name = str(results[0]['name']['en'])
+print(name)
+location = geolocator.geocode(name)
+if location:
+    print(location)
+else:
+    print("Could not locate institution")
