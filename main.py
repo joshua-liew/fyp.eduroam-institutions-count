@@ -55,17 +55,91 @@ results = results[1:]
 print(f"Number of institutions: {len(results)}")
 
 
-def in_tohoku(inst):
-    tohoku = ["Aomori", "Akita", "Iwate", "Yamagata", "Fukushima", "Miyagi"]
-    for pref in tohoku:
+def in_hokkaido(inst):
+    prefectures = ["Hokkaido"]
+    for pref in prefectures:
         if pref in inst['location']['en']:
             return True
     return False
 
 
-def in_shutoken(inst):
-    shutoken = ["Tokyo", "Saitama", "Chiba", "Kanagawa", "Ibaraki", "Tochigi", "Gunma"]
-    for pref in shutoken:
+def in_tohoku(inst):
+    prefectures = ["Aomori", "Akita", "Iwate", "Yamagata",
+                   "Fukushima", "Miyagi", "Sendai"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_north_kanto(inst):
+    prefectures = ["Ibaraki", "Tochigi", "Gunma", "Yamanashi", "Nagano",]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_south_kanto(inst):
+    prefectures = ["Saitama", "Chiba", "Tokyo", "Kanagawa",]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_toukai(inst):
+    prefectures = ["Shizuoka", "Gifu", "Aichi", "Mie", "Nagoya"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_hokuriku(inst):
+    prefectures = ["Niigata", "Toyama", "Ishikawa", "Fukui"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_kinki(inst):
+    prefectures = ["Shiga", "Kyoto", "Nara", "Wakayama", "Osaka", "Hyogo"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_chukoku(inst):
+    prefectures = ["Tottori", "Shimane", "Okayama", "Hiroshima", "Yamaguchi"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_shikoku(inst):
+    prefectures = ["Tokushima", "Kagawa", "Ehime", "Kochi"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_kyushu(inst):
+    prefectures = ["Fukuoka", "Saga", "Nagasaki", "Oita",
+                   "Kumamoto", "Miyazaki", "Kagoshima"]
+    for pref in prefectures:
+        if pref in inst['location']['en']:
+            return True
+    return False
+
+
+def in_okinawa(inst):
+    prefectures = ["Okinawa"]
+    for pref in prefectures:
         if pref in inst['location']['en']:
             return True
     return False
@@ -76,15 +150,17 @@ def in_tokyo(inst):
     return (pref in inst['location']['en'])
 
 
-institutions_in_tohoku = list(filter(in_tohoku, results))
-print(f"Number of institutions in Tohoku: {len(institutions_in_tohoku)}")
+functions = [in_hokkaido, in_tohoku, in_north_kanto, in_south_kanto,
+             in_toukai, in_hokuriku, in_kinki, in_chukoku, in_shikoku,
+             in_kyushu, in_okinawa]
+for func in functions:
+    institutions = list(filter(func, results))
+    print(f"Number of institutions {func.__name__}: {len(institutions)}")
 
-institutions_in_shutoken = list(filter(in_shutoken, results))
-print(f"Number of institutions in Shutoken: {len(institutions_in_shutoken)}")
 
-institutions_in_tokyo = list(filter(in_tokyo, results))
-print(f"Number of institutions in Tokyo: {len(institutions_in_tokyo)}")
-#print(institutions_in_tohoku)
+institutions = list(filter(in_tokyo, results))
+print(f"Number of institutions in Tokyo: {len(institutions)}")
+
 
 #geolocator = nm(user_agent="fyp", timeout=10)
 #geolocator = GoogleV3(api_key=API_KEY)
