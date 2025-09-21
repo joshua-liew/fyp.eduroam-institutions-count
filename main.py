@@ -53,22 +53,13 @@ print(f"Number of institutions: {len(results)}")
 
 #geolocator = nm(user_agent="fyp", timeout=10)
 geolocator = GoogleV3(api_key=API_KEY)
-name = "Harvard University"
-try:
-    location = geolocator.geocode(name)
-    if location:
-        print(location)
-    else:
-        print(f"Could not locate institute: {name}")
-except Exception as e:
-    print(f"Error geocoding {name}: {e}")
-#for institution in results:
-#    name = str(institution['name']['ja'])
-#    try:
-#        location = geolocator.geocode(name)
-#        if not location:
-#            print(f"Could not locate institute: {name}")
-#    except Exception as e:
-#        print(f"Error geocoding {name}: {e}")
-#
-#    time.sleep(1)
+for institution in results:
+    name = str(institution['name']['ja'])
+    try:
+        location = geolocator.geocode(name)
+        if not location:
+            print(f"Could not locate institute: {name}")
+    except Exception as e:
+        print(f"Error geocoding {name}: {e}")
+
+    time.sleep(1)
